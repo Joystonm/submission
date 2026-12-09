@@ -63,16 +63,15 @@ question-2/
 ├── demo/
 │   └── aurora-shop/
 │       ├── index.html                 ← the storefront (no network dependencies)
-│       └── .cursor/rules/kane-cli.mdc ← the real AGENTS.md, 21,427 bytes
+│       ├── .cursor/rules/kane-cli.mdc ← the real AGENTS.md, 21,427 bytes
+│       └── .testmuai/tests/aurora-checkout_test.md ← the stub the tool committed (305 bytes — see Part B §B4)
 ├── evidence/
 │   ├── runs/cursor-aurora.ndjson      ← the raw event stream, 30 events, unmodified
 │   ├── runs/cursor-aurora.stderr.txt
-│   ├── cursor-run/
-│   │   ├── aurora-checkout_test.md    ← the committed test (305 bytes — see Part B §B4)
-│   │   ├── aurora-checkout_test.py    ← the generated Playwright test (5,966 bytes)
+│   ├── run-output/                    ← what the run produced
+│   │   ├── .internal/                 ← the tool's own execution trace
 │   │   ├── Result.md                  ← the run's result card
-│   │   └── requirements.txt
-│   ├── run-output/                    ← the run's own output folder, including the .internal trace
+│   │   └── playwright-python-code/    ← the generated Playwright test (5,966 bytes)
 │   ├── recordings/
 │   │   ├── cursor-aurora-run.mp4      ← 157 s, the run replayed at its true pace
 │   │   ├── cursor-run.json            ← the replay config
@@ -80,19 +79,15 @@ question-2/
 │   ├── replay-term.mjs                ← renders an NDJSON session as a video
 │   ├── make-frames-txt.mjs            ← builds the ffmpeg list from the frame timestamps
 │   └── check-tables.mjs               ← validates every markdown table in the answer
-└── working/                            ← my own working files
-    ├── Q2-Marketing-Plan-Plain-English.docx  ← the same plan in ordinary words
-    ├── build-q2-docx.py, verify-q2-docx.py    ← the scripts that build and check it
-    └── README.md                        ← what is in here
 ```
 
-29 files, 7.2 MB in the plan, the demo and the evidence, plus 4 files, 0.1 MB in `working/` — my own files. Nothing else: no scratch notes, no build artefacts, no intermediate frames.
+25 files, 7.2 MB in the plan, the demo and the evidence. Nothing else: no scratch notes, no build artefacts, no intermediate frames.
 
 ---
 
 ## Four things I found that changed the plan
 
-1. **The committed `_test.md` is a 305-byte stub — and the tool's own log says it is 15,523 bytes.** The assertions live in `output-<stem>/playwright-python-code/test.py`, which is here as [`evidence/cursor-run/aurora-checkout_test.py`](evidence/cursor-run/aurora-checkout_test.py). A reviewer who opens the committed file sees a sentence, not a test. This is the same class of defect Question 1 found independently on a different flow.
+1. **The committed `_test.md` is a 305-byte stub — and the tool's own log says it is 15,523 bytes.** The assertions live in `output-<stem>/playwright-python-code/test.py`, which is here as [`evidence/run-output/playwright-python-code/test.py`](evidence/run-output/playwright-python-code/test.py); the 305-byte stub the tool committed is at [`demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md`](demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md). A reviewer who opens the committed file sees a sentence, not a test. This is the same class of defect Question 1 found independently on a different flow.
 2. **The install path carries no `--ref`.** The brief's own tracking command is `npx -y @testmuai/kane-setup --ref <code>`, but the `AGENTS.md` / `curl` install path has no code in it — so every install that arrives via Cursor, Copilot or Kiro is **unattributable**. The campaign in Part C is not measurable until that is fixed, and it is one line. It is the first item in "what I would need from you".
 3. **Installing the CLI does not install the skill.** `npm i -g @testmuai/kane-cli` gives you the binary; `kane-cli install skill` is a separate command. Weekly npm downloads for 1–7 December 2026: **4,726** for the CLI, **133** for the skill package, **57** for `kane-setup` — the only route that carries a `--ref`. So a developer who installs the product the documented way ends up with a working tool and an agent that has never heard of it, and the campaign would count them as a try. **Two of the three fixes in "what I would need from you" come out of this one finding.** (The 133 is a floor, not a count — `kane-cli install skill` never touches npm. See Part B §B2b.)
 4. **The competition is not empty, and it is not where I first looked.** Two YC-backed products already drive your app to find bugs — [Momentic](https://news.ycombinator.com/item?id=50339913) (YC W24, "$2.67 per bug") and [Ghostship](https://news.ycombinator.com/item?id=45215032) (YC S25) — and Anthropic ships browser control natively for Claude Code. So the claim *"Kane CLI gives your agent a browser"* is not available to me. Part A §A2b works out what is left, which is **the judge, not the browser**, and Part C §C1 is rewritten around it.
@@ -117,7 +112,6 @@ Two of the three are false passes, so the plan does not claim *"Kane CLI never g
 - **The npm counts are a floor, not a census.** There are two skill routes, and one of them does not touch npm — `kane-cli install skill` writes straight to the three skill directories. So 133 counts only the `npx` route, and the real skill install count is 133 plus an unknown number from the in-binary installer. The CLI (4,726) and `kane-setup` (57) figures are true counts. The claim the plan rests on is the weaker one that still holds: the CLI and the attribution wrapper are the routes with volume, and the skill is the route we cannot count.
 - **The order id `AUR-8312` is from one run.** The demo app randomises it, so it will differ next time.
 - **The recording is a faithful replay** of the CLI's own event stream at its true pace — every line carries the timestamp it was produced at, so the 94 seconds of the run are 94 seconds in the video. It is not a screen grab of a live TTY.
-- **A plain-English companion** — the same plan in ordinary words — is in `working/`, included in this repository; it is the same content, not more.
 
 ---
 

@@ -171,7 +171,7 @@ KANE_CLI_USER_AGENT=cursor kane-cli run \
 | Exit code | `0` |
 | Credits | CLI reported **25.83**; `kane-cli balance` actually dropped **29.33** (38.0022 → 8.6705) |
 
-And it left behind a **real Playwright test** — `evidence/cursor-run/aurora-checkout_test.py`, 5,966 bytes, with live assertions rather than a stub:
+And it left behind a **real Playwright test** — `evidence/run-output/playwright-python-code/test.py`, 5,966 bytes, with live assertions rather than a stub:
 
 ```python
 await testmu.textual_analyzer(page,
@@ -226,7 +226,7 @@ KANE_CLI_USER_AGENT=claude-code kane-cli run "<the same objective>" --agent --na
 1. **The preflight does not ship with `AGENTS.md`.** The ten-section readiness check lives in the Claude Code skill. On Cursor, Copilot or Kiro the agent has the instructions but not the safety net, so its first command can fail on "not signed in" or "Chrome not found" and burn a run.
 2. **There is no `--ref` on the AGENTS.md / curl install path.** The brief's own tracking command is `npx -y @testmuai/kane-setup --ref <code>`. Every install that arrives via `curl … >> AGENTS.md` is therefore **unattributable** — we cannot tell which post, community or video produced it. On a marketing plan that depends on attribution, this is the single most expensive gap in the funnel.
 3. **The skill installs user-level, not project-level.** `kane-cli install skill` writes to `~/.claude/skills/kane-cli/`. A builder who clones a repo that wants Kane CLI gets no instruction from the repo, and the skill is not version-controlled with the project.
-4. **The committed `_test.md` is a stub — and the tool's own event overstates it by 50×.** From my Cursor run: `aurora-checkout_test.md` is **305 bytes** and contains only the objective text as a single step. The assertions — the part a reviewer would want to read — live in `output-aurora-checkout/playwright-python-code/test.py`, which is in this folder as [`evidence/cursor-run/aurora-checkout_test.py`](evidence/cursor-run/aurora-checkout_test.py). A reviewer who opens the committed file sees a sentence, not a test. *(This is the same class of defect Question 1 found independently on a different flow: a 198-byte `_test.md` with `expected_value: ''`.)*
+4. **The committed `_test.md` is a stub — and the tool's own event overstates it by 50×.** From my Cursor run: `aurora-checkout_test.md` is **305 bytes** and contains only the objective text as a single step. The assertions — the part a reviewer would want to read — live in `output-aurora-checkout/playwright-python-code/test.py`, which is in this folder as [`evidence/run-output/playwright-python-code/test.py`](evidence/run-output/playwright-python-code/test.py); the 305-byte stub the tool committed is at [`demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md`](demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md). A reviewer who opens the committed file sees a sentence, not a test. *(This is the same class of defect Question 1 found independently on a different flow: a 198-byte `_test.md` with `expected_value: ''`.)*
    **And the CLI's own log disagrees with the disk.** The `test_md_bundle_sync` event for that run reads:
 
    ```json

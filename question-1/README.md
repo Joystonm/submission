@@ -63,21 +63,18 @@ question-1/
 │   └── GTM Engineer Assignment.pdf  ← the brief
 ├── evidence/
 │   ├── recordings/                  ← the three mp4s + the capture logs
+│   │   └── 0.10.0/              ← the same three journeys on the earlier release
 │   ├── *.ndjson                     ← raw CLI event streams, unmodified
 │   ├── *.js / *.mjs / *.sh          ← the fifteen scripts that produced every number
 │   └── *.json                       ← the capture and replay configs
-├── journeys/
-│   ├── human/first-run/              ← the human journey's working folder — empty, on purpose
-│   ├── human/first-run-0100/         ← …the same on 0.10.0
-│   ├── agent/first-run/              ← the agent journey's working folder
-│   └── agent/first-run-0100/         ← …the same on 0.10.0
-└── working/                          ← my own working files — included because the answer cites them
-    ├── Q1-Activation-Plain-English.docx  ← the same answer in ordinary words
-    ├── build-q1-docx.py, verify-q1-docx.py  ← the scripts that build and check it
-    └── recordings-0.10.0/             ← the same three journeys on 0.10.0
+└── journeys/
+    ├── human/first-run/              ← the human journey's working folder — empty, on purpose
+    ├── human/first-run-0100/         ← …the same on 0.10.0
+    ├── agent/first-run/              ← the agent journey's working folder
+    └── agent/first-run-0100/         ← …the same on 0.10.0
 ```
 
-64 files, 8.1 MB in the answer and its evidence, plus 7 files, 7.0 MB in `working/` — my own files, included because the answer cites them. Nothing else: no scratch notes, no build artefacts, no build intermediates.
+67 files, 14.9 MB in the answer and its evidence. Nothing else: no scratch notes, no build artefacts, no build intermediates.
 
 **One folder is deliberately empty.** `journeys/human/first-run/` is the directory the human journey ran in, and it is still empty — that is the finding, not an oversight. The human's run wrote its evidence pack to the *account's* session directory instead of the folder they were standing in (§8.2b). Git cannot store an empty directory, so I put a `.gitkeep` in it to hold the folder in place — Kane CLI wrote nothing there, and that is the point. `journeys/human/first-run-0100/` carries the 0.10.0 pack, and §8.2b spells the finding out.
 

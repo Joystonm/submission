@@ -46,7 +46,7 @@ Q2 is four files because the brief asks for four separate things — an audience
 | [`question-1/evidence/recordings/human-first-run.mp4`](question-1/evidence/recordings/human-first-run.mp4) | 75.2 s | A person at a terminal. No `--agent`, no skill, no ready check. A passing run — and what the user does and does not see. |
 | [`question-1/evidence/recordings/agent-first-run.mp4`](question-1/evidence/recordings/agent-first-run.mp4) | 82.6 s | The agent journey: the same objective, `--agent --name first-verdict`, the saved test synced. |
 | [`question-1/evidence/recordings/agent-ready-check.mp4`](question-1/evidence/recordings/agent-ready-check.mp4) | 8.1 s | The skill's own preflight: ten sections, 4.833 s of real work. It ships inside the agent skill, where no human ever runs it. |
-| [`question-1/working/recordings-0.10.0/`](question-1/working/recordings-0.10.0/) | 3 files | The same three journeys on the earlier release, 0.10.0 — the version comparison. The 0.10.0 ready check shows the update nag four times; the 0.10.14 one shows it zero times. |
+| [`question-1/evidence/recordings/0.10.0/`](question-1/evidence/recordings/0.10.0/) | 3 files | The same three journeys on the earlier release, 0.10.0 — the version comparison. The 0.10.0 ready check shows the update nag four times; the 0.10.14 one shows it zero times. |
 | [`question-2/evidence/recordings/cursor-aurora-run.mp4`](question-2/evidence/recordings/cursor-aurora-run.mp4) | 157 s | My own Q2 run: the objective, the browser, the verdict, the order id and the total. |
 
 Each video is rendered from the exact NDJSON the CLI emitted, replayed at the exact pace it emitted it — so a 23-second planning pause stays 23 seconds instead of collapsing. **They are faithful replays of the CLI's own event stream, not screen grabs of a live TTY.** The raw `.ndjson` is in the folder next to each video, so every claim can be checked line by line.
@@ -59,13 +59,12 @@ The brief says: *"Use any AI tools and coding agents you like. We expect you to.
 
 | Tool | What I used it for |
 |---|---|
-| **Claude Code** | The agent in the 35-day build — it drove Kane CLI for the whole build, and every headline number in Question 1 is measured from that transcript. Also the agent I used to write these answers, to write the measurement scripts, and to build the demo deck. |
+| **Claude Code** | The agent in the 35-day build — it drove Kane CLI for the whole build, and every headline number in Question 1 is measured from that transcript. Also the agent I used to write these answers and to write the measurement scripts. |
 | **Cursor** | The second setup in Q2 §B3: the real `AGENTS.md` installed as a Cursor project rule (21,427 bytes, in `question-2/demo/aurora-shop/.cursor/rules/`), and the run tagged `KANE_CLI_USER_AGENT=cursor`. |
 | **Kane CLI** | The product under test. 0.10.0 during the build; 0.10.14 for the headline numbers. |
 | **Node.js 22.16.0 + headless Chrome (CDP)** | The screen recorder — `Page.startScreencast` → JPEG frames → mp4 — and the replay script that turns a captured event stream back into a video at its true pace. |
 | **ffmpeg / ffprobe** | Assembling the mp4s and reading back their durations. |
-| **Python** (`python-pptx`, `python-docx`, `pypdf`) | The demo deck, the plain-English companions, and extracting the brief's text so I could search it. |
-| **PowerPoint, driven over COM** | Rendering the deck to images so I could read every slide and catch the clipping that `python-pptx` cannot see. Nine real layout defects were found that way. |
+| **Python** (`pypdf`) | Extracting the brief's text so I could search it. |
 | **Web search and fetch** | The Question 2 evidence: the npm download counts, the showcase, the open issue tracker, the Verification Bench page, the competing products, and the real Reddit and Hacker News threads. |
 
 **What no tool did:** decide a number. Every figure in Question 1 comes out of a script over my own machine, and the script is in the folder. Every figure in Question 2 either comes from my own run or is attributed in the text to where I took it from — including the ones that weaken my own argument.
@@ -81,7 +80,7 @@ The brief says: *"Use any AI tools and coding agents you like. We expect you to.
 | The 324 intermediate JPEG frames the Q2 recording was rendered from (117 MB) | Build intermediates. The finished video is in `question-2/evidence/recordings/`. |
 | Research scratch — scraped pages, half-written notes | Not evidence. Whatever ended up in an answer is in the answer, with its source attached. |
 | The raw 322 MB build transcript | It is the source of Question 1's numbers, but it is 322 MB and the environment it was recorded in holds a live credential, so it stays on my machine. The scripts that mine it are here, and they print aggregates only. |
-| The plain-English DOCX companions' build intermediates | The finished `.docx` files are in each question's `working/` folder; their build scripts sit next to them. |
+| The plain-English DOCX companions, and the scripts that built them | A convenience copy of each answer in ordinary words. The answers themselves are the `.md` files, and a DOCX of the same text adds no evidence — so they are not in here. I still have them and will send them on if you want them. |
 
 Nothing in this repository is over 100 MB — the largest file is 5.9 MB (question-2/evidence/recordings/cursor-aurora-run.mp4).
 
@@ -127,7 +126,6 @@ submission/
 │   ├── reference/                   ← the brief
 │   ├── evidence/                    ← recordings, raw NDJSON, the scripts
 │   ├── journeys/                    ← the working folder each journey ran in
-│   └── working/                     ← my own files, included because the answer cites them
 ├── question-2/
 │   ├── README.md                    ← start here for Question 2
 │   ├── q2-audience.md               ← Part A
@@ -137,15 +135,12 @@ submission/
 │   ├── reference/                   ← the brief
 │   ├── demo/aurora-shop/            ← the storefront I ran the CLI against
 │   ├── evidence/                    ← the raw event stream, the run's output, the recording
-│   └── working/                     ← my own files
-└── demo-deck/                       ← the deck I present from, with speaker notes
 ```
 
-`question-1/` holds **71 files, 15.0 MB** — the answer, the evidence and the working files it cites.
-`question-2/` holds **33 files, 7.4 MB** — the plan, the demo, the evidence and the working files it cites.
-`demo-deck/` holds **6 files, 0.3 MB**.
+`question-1/` holds **67 files, 14.9 MB** — the answer, its evidence and the journeys it ran in.
+`question-2/` holds **25 files, 7.2 MB** — the plan, the demo and the evidence.
 
-**113 files, 22.7 MB in total**, and no file over 5.9 MB.
+**95 files, 22.2 MB in total**, and no file over 5.9 MB.
 
 ---
 

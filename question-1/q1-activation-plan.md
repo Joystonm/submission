@@ -708,7 +708,7 @@ Not installs. Not signups. Not sessions. Not even time-to-first-run, because a f
 
 ## 8. Appendix — how this was measured, and what I could not measure
 
-**The submission folder.** This document sits in `question-1/`, and every path in this document is relative to that folder. It contains the answer, the recordings, the raw event streams behind them, the scripts that produced the numbers, the working folders each journey ran in, and — in `working/` — the plain-English companion and the 0.10.0 comparison recordings:
+**The submission folder.** This document sits in `question-1/`, and every path in this document is relative to that folder. It contains the answer, the recordings, the raw event streams behind them, the scripts that produced the numbers, and the working folders each journey ran in:
 
 ```
 question-1/
@@ -717,14 +717,11 @@ question-1/
 ├── reference/GTM Engineer Assignment.pdf
 ├── evidence/                        ← recordings, raw NDJSON, scripts
 │   └── recordings/                  ← the three mp4s + the capture logs
-├── journeys/                        ← the working folder each journey ran in
-└── working/                         ← my own working files, included because this document cites them
-    ├── Q1-Activation-Plain-English.docx ← plain-English companion: the brief, the method, the answer
-    ├── build-q1-docx.py, verify-q1-docx.py ← the scripts that build and check that companion
-    └── recordings-0.10.0/           ← the same three journeys on the earlier release
+│       └── 0.10.0/                  ← the same three journeys on the earlier release
+└── journeys/                        ← the working folder each journey ran in
 ```
 
-`README.md` is the one-page version: the three findings, the three videos, the scripts, and the same honesty notes as §8.3. The plain-English companion — the same answer in ordinary words, for anyone who wants the short version — is in `working/`, included in this repository; it is the same content, not more.
+`README.md` is the one-page version: the three findings, the three videos, the scripts, and the same honesty notes as §8.3.
 
 ### 8.1 Sources
 
@@ -766,7 +763,7 @@ question-1/
 | `evidence/recordings/human-first-run.mp4` | **75.2 s** | A person at a terminal. No `--agent`, no skill, no ready check. A passing run on 0.10.14 — and what the user does and does not see. |
 | `evidence/recordings/agent-ready-check.mp4` | **8.1 s** | The skill's preflight — ten sections, **4.833 s of real work**, and on the current release **no update nag at all**. (The video is longer than the run because the preflight emits no timestamps of its own; the renderer replays it with a 150 ms stagger so the sections arrive line by line rather than in one flash.) |
 | `evidence/recordings/agent-first-run.mp4` | **82.6 s** | The agent journey: the same objective, `--agent --name first-verdict`, the saved test synced. |
-| `working/recordings-0.10.0/*.mp4` | — | The same three journeys on the earlier release, 0.10.0. They sit in the working folder, because they are the version comparison rather than the answer — but that folder is included here, so the comparison is watchable. The 0.10.0 ready check shows the update nag four times; the 0.10.14 one in this folder shows it zero times. The 0.10.0 *event streams* (`evidence/*.ndjson`, below) are here, so the comparison can still be checked line by line. |
+| `evidence/recordings/0.10.0/*.mp4` | — | The same three journeys on the earlier release, 0.10.0 — the version comparison. The 0.10.0 ready check shows the update nag four times; the 0.10.14 one shows it zero times. The 0.10.0 *event streams* (`evidence/*.ndjson`, below) are here too, so the comparison can be watched and checked line by line. |
 | `evidence/human-run-0.10.14.ndjson`, `agent-run-0.10.14.ndjson`, `ready-check-0.10.14.ndjson` | — | The raw event streams the 0.10.14 recordings were rendered from — unmodified, one JSON object per line. |
 | `evidence/human-run.ndjson`, `agent-run.ndjson`, `ready-check.ndjson` | — | The same, from the 0.10.0 runs. |
 | `journeys/human/first-run/` | — | **Empty, and that is the finding.** The human run left no `.testmuai` folder in the directory the user was standing in — the evidence pack went to the *account's* session directory instead (`~/.testmuai/kaneai/sessions/<session-id>/evidence/<run-id>.evidence`, 307 KB). The run's own output says so: *"evidence: view locally with `kane-cli evidence serve …`"*. |
