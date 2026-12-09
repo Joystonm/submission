@@ -63,7 +63,7 @@ question-1/
 │   └── GTM Engineer Assignment.pdf  ← the brief
 ├── evidence/
 │   ├── recordings/                  ← the three mp4s + the capture logs
-│   │   └── 0.10.0/              ← the same three journeys on the earlier release
+│   │   └── 0.10.0/                  ← the same three journeys on the earlier release
 │   ├── *.ndjson                     ← raw CLI event streams, unmodified
 │   ├── *.js / *.mjs / *.sh          ← the fifteen scripts that produced every number
 │   └── *.json                       ← the capture and replay configs
