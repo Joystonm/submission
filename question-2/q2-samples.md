@@ -1,6 +1,6 @@
 # Question 2, Part C — Samples
 
-*Four pieces. Written as myself, from my own runs. All of them are **drafts**: the brief says I may keep them as drafts, and if I post them it must be as myself and not on behalf of TestMu AI. I have kept them as drafts, and there is a disclosure note at the end that I would add to any post — see §5.*
+*Four pieces. Written as myself, from my own runs. All of them are **drafts**: the brief says I may keep them as drafts, and if I post them it must be as myself and not on behalf of TestMu AI. I have kept them as drafts, and there is a disclosure note at the end that I would add to any post — see section 5.*
 
 ---
 
@@ -224,5 +224,5 @@ https://www.reddit.com/r/ClaudeCode/comments/1xx278f/claude_code_ships_20_change
 
 1. **I could not read the Reddit threads in full.** Reddit blocks automated requests from my environment. For the two replies I have the thread titles, the URLs, and the indexed excerpts — not the full comment trees. **Both replies must be re-read against the live thread before posting**, and softened where the live thread already says what I say. A reply that restates something the thread already established is the fastest way to get ignored.
 2. **The disclosure is not optional.** I am applying to work at TestMu AI. The samples are written in the voice of a peer who uses the tool — which is the voice the ambassador programme depends on — but a Reddit post from a job applicant about their prospective employer's product, without saying so, is the exact thing this segment has learned to punish. Every post carries one line: *"Full disclosure: I've applied to work at TestMu AI, who make Kane CLI. This is all from my own runs."*
-3. **The numbers in these samples are real and measured**, and every one of them can be checked: the run in `evidence/runs/cursor-aurora.ndjson`, the video in `evidence/recordings/cursor-aurora-run.mp4`, the credit gap (25.8294925 reported vs 29.3317 charged), the 95 context compactions and the six step-ins from `question-1/q1-activation-plan.md` §5.1, and the Verification Bench figures from `https://www.testmuai.com/research/verification-bench/`.
+3. **The numbers in these samples are real and measured**, and every one of them can be checked: the run in `evidence/runs/cursor-aurora.ndjson`, the video in `evidence/recordings/cursor-aurora-run.mp4`, the credit gap (25.8294925 reported vs 29.3317 charged), the 95 context compactions and the six step-ins from `question-1/q1-activation-plan.md`, section 5.1, and the Verification Bench figures from `https://www.testmuai.com/research/verification-bench/`.
 4. **The `AUR-8312` order id is from one run.** The demo app generates a random order id per run, so it will differ next time. Say "AUR-8312" only in the context of that recording.

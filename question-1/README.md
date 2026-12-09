@@ -9,7 +9,6 @@
 | | |
 |---|---|
 | **The answer** | [`q1-activation-plan.md`](q1-activation-plan.md) — 804 lines, ~17,400 words. Read this. |
-| **The brief it answers** | [`reference/GTM Engineer Assignment.pdf`](reference/GTM%20Engineer%20Assignment.pdf) |
 | **The screen recordings** | [`evidence/recordings/`](evidence/recordings/) — three videos: the human journey, the agent journey, and the skill's ready check |
 | **The raw event streams** | [`evidence/`](evidence/) — the unmodified NDJSON the videos were rendered from, one JSON object per line |
 | **The runs themselves** | [`journeys/`](journeys/) — the clean working folders each journey ran in, exactly as Kane CLI left them |
@@ -21,11 +20,11 @@
 
 | The brief asks for | Here |
 |---|---|
-| A journey map covering every journey: the steps, where users drop off or get stuck, what you would improve, how common and how broken | [`q1-activation-plan.md`](q1-activation-plan.md) **§2** — twelve journeys, J1 to J12, each with the steps, the drop-off point, the fix, and 🟢/🟡/🔴 on how common and how broken it is |
-| A funnel with a definition for each stage, the event you would log for it, and where you expect the biggest drop | [`q1-activation-plan.md`](q1-activation-plan.md) **§1** — ten stages, the `run_end` event for each one, and §1.1 for the biggest drop; §1.2 for the six errors that masquerade as product bugs |
-| Your own timed numbers for one human journey and one agent journey, with the screen recording | [`q1-activation-plan.md`](q1-activation-plan.md) **§5** — §5.2 the human journey (75.9 s), §5.3 the agent journey (66.7 s), §5.1 the 35-day agent journey. The recordings are in [`evidence/recordings/`](evidence/recordings/) |
-| Your ranking of the journeys, and your top five changes across all of them — at least one about learning — each with the stage it fixes, the metric it moves and how you would test it | [`q1-activation-plan.md`](q1-activation-plan.md) **§3** (the ranking) and **§6** (Changes 1–5; each states the funnel stage it fixes, the metric it moves, and how I would test it). **Change 4 is the learning change** |
-| Your definition of an activated user and of a proficient user, and the one number you would have the team watch | [`q1-activation-plan.md`](q1-activation-plan.md) **§7** — §7.1 activated, §7.2 proficient, §7.3 the one number |
+| A journey map covering every journey: the steps, where users drop off or get stuck, what you would improve, how common and how broken | [`q1-activation-plan.md`](q1-activation-plan.md) **2** — twelve journeys, J1 to J12, each with the steps, the drop-off point, the fix, and 🟢/🟡/🔴 on how common and how broken it is |
+| A funnel with a definition for each stage, the event you would log for it, and where you expect the biggest drop | [`q1-activation-plan.md`](q1-activation-plan.md) **1** — nine stages, the `run_end` event for each one, and 1.1 for the biggest drop; 1.2 for the six errors that masquerade as product bugs |
+| Your own timed numbers for one human journey and one agent journey, with the screen recording | [`q1-activation-plan.md`](q1-activation-plan.md) **5** — 5.2 the human journey (75.9 s), 5.3 the agent journey (66.7 s), 5.1 the 35-day agent journey. The recordings are in [`evidence/recordings/`](evidence/recordings/) |
+| Your ranking of the journeys, and your top five changes across all of them — at least one about learning — each with the stage it fixes, the metric it moves and how you would test it | [`q1-activation-plan.md`](q1-activation-plan.md) **3** (the ranking) and **6** (Changes 1–5; each states the funnel stage it fixes, the metric it moves, and how I would test it). **Change 4 is the learning change** |
+| Your definition of an activated user and of a proficient user, and the one number you would have the team watch | [`q1-activation-plan.md`](q1-activation-plan.md) **7** — 7.1 activated, 7.2 proficient, 7.3 the one number |
 
 ---
 
@@ -59,8 +58,6 @@ And the number the brief asks for by name: **how many times the human had to ste
 question-1/
 ├── README.md                        ← this file
 ├── q1-activation-plan.md            ← THE DELIVERABLE
-├── reference/
-│   └── GTM Engineer Assignment.pdf  ← the brief
 ├── evidence/
 │   ├── recordings/                  ← the three mp4s + the capture logs
 │   │   └── 0.10.0/                  ← the same three journeys on the earlier release
@@ -74,9 +71,9 @@ question-1/
     └── agent/first-run-0100/         ← …the same on 0.10.0
 ```
 
-67 files, 14.9 MB in the answer and its evidence. Nothing else: no scratch notes, no build artefacts, no build intermediates.
+66 files, 14.8 MB in the answer and its evidence. Nothing else: no scratch notes, no build artefacts, no build intermediates.
 
-**One folder is deliberately empty.** `journeys/human/first-run/` is the directory the human journey ran in, and it is still empty — that is the finding, not an oversight. The human's run wrote its evidence pack to the *account's* session directory instead of the folder they were standing in (§8.2b). Git cannot store an empty directory, so I put a `.gitkeep` in it to hold the folder in place — Kane CLI wrote nothing there, and that is the point. `journeys/human/first-run-0100/` carries the 0.10.0 pack, and §8.2b spells the finding out.
+**One folder is deliberately empty.** `journeys/human/first-run/` is the directory the human journey ran in, and it is still empty — that is the finding, not an oversight. The human's run wrote its evidence pack to the *account's* session directory instead of the folder they were standing in (8.2b). Git cannot store an empty directory, so I put a `.gitkeep` in it to hold the folder in place — Kane CLI wrote nothing there, and that is the point. `journeys/human/first-run-0100/` carries the 0.10.0 pack, and section 8.2b spells the finding out.
 
 ---
 
@@ -100,7 +97,7 @@ Requirements: Node 22.16.0, `ffmpeg`, Git Bash on Windows. Kane CLI 0.10.14.
 
 ## Honesty notes
 
-The deliverable's §8.3 lists its own limitations, and they are worth reading before the answer:
+The deliverable's section 8.3 lists its own limitations, and they are worth reading before the answer:
 
 - All the *narrative* evidence (journey map, learning curve) was gathered on **0.10.0**; the *headline numbers* were re-measured on **0.10.14**, the current release.
 - The human run was **piped**, not interactive — so the recorded human journey does not show the interactive result card a person actually sees at a TTY.

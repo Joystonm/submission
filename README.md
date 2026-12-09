@@ -17,7 +17,7 @@ This repository is the hand-over. Everything in it was produced on my own machin
 
 Q2 is four files because the brief asks for four separate things — an audience page, a plug-in page, an action plan and a set of samples. Q1 is one file because the brief asks for one plan.
 
-**Q2 cites Q1, and it is the same file, not a copy.** Part B §B3 and note 3 of the samples point at `question-1/q1-activation-plan.md` §5.1 for the 35-day measurement.
+**Q2 cites Q1, and it is the same file, not a copy.** Part B3 and note 3 of the samples point at `question-1/q1-activation-plan.md`, section 5.1, for the 35-day measurement.
 
 ---
 
@@ -25,17 +25,16 @@ Q2 is four files because the brief asks for four separate things — an audience
 
 | The brief asks for | Here |
 |---|---|
-| Q1: a journey map covering every journey — steps, drop-off points, what to improve, how common and how broken | [`question-1/q1-activation-plan.md`](question-1/q1-activation-plan.md) **§2** — twelve journeys, J1–J12, each with the steps, the drop-off, the fix, and 🟢/🟡/🔴 |
-| Q1: a funnel with a definition and an event for each stage, and where the biggest drop is | §1 — nine stages, the `run_end` event for each, §1.1 for the biggest drop, §1.2 for the six errors that masquerade as product bugs |
-| Q1: my own timed numbers for one human and one agent journey, with the screen recording | §5 — §5.2 the human journey, §5.3 the agent journey, §5.1 the 35-day agent journey. Recordings in [`question-1/evidence/recordings/`](question-1/evidence/recordings/) |
-| Q1: the ranking, and the top five changes with the stage each fixes, the metric it moves, and how I would test it | §3 and §6. **Change 4 is the learning change** |
-| Q1: the definition of an activated user, of a proficient user, and the one number to watch | §7 |
+| Q1: a journey map covering every journey — steps, drop-off points, what to improve, how common and how broken | [`question-1/q1-activation-plan.md`](question-1/q1-activation-plan.md) **2** — twelve journeys, J1–J12, each with the steps, the drop-off, the fix, and 🟢/🟡/🔴 |
+| Q1: a funnel with a definition and an event for each stage, and where the biggest drop is | 1 — nine stages, the `run_end` event for each, 1.1 for the biggest drop, 1.2 for the six errors that masquerade as product bugs |
+| Q1: my own timed numbers for one human and one agent journey, with the screen recording | 5 — 5.2 the human journey, 5.3 the agent journey, 5.1 the 35-day agent journey. Recordings in [`question-1/evidence/recordings/`](question-1/evidence/recordings/) |
+| Q1: the ranking, and the top five changes with the stage each fixes, the metric it moves, and how I would test it | 3 and 6. **Change 4 is the learning change** |
+| Q1: the definition of an activated user, of a proficient user, and the one number to watch | 7 |
 | Q2: one page on the target audience, with the evidence linked | [`question-2/q2-audience.md`](question-2/q2-audience.md) |
-| Q2: one page showing where Kane CLI plugs into the workflow (a diagram is welcome) | [`question-2/q2-plug-in.md`](question-2/q2-plug-in.md) — §B1 is the diagram |
+| Q2: one page showing where Kane CLI plugs into the workflow (a diagram is welcome) | [`question-2/q2-plug-in.md`](question-2/q2-plug-in.md) — B1 is the diagram |
 | Q2: the action plan, three pages at most, with the 30-day timeline and my targets | [`question-2/q2-action-plan.md`](question-2/q2-action-plan.md) |
 | Q2: the blog post, the X thread, the Reddit post and the two replies | [`question-2/q2-samples.md`](question-2/q2-samples.md) — **all held as drafts** |
 | Q2: *optional* — one working piece with a short recording | [`question-2/demo/aurora-shop/`](question-2/demo/aurora-shop/) + [`question-2/evidence/recordings/cursor-aurora-run.mp4`](question-2/evidence/recordings/cursor-aurora-run.mp4), 157 s, my own run |
-| The brief itself | [`question-1/reference/`](question-1/reference/) and [`question-2/reference/`](question-2/reference/) — the same PDF, kept with each question so either half stands alone |
 
 ---
 
@@ -60,7 +59,7 @@ The brief says: *"Use any AI tools and coding agents you like. We expect you to.
 | Tool | What I used it for |
 |---|---|
 | **Claude Code** | The agent in the 35-day build — it drove Kane CLI for the whole build, and every headline number in Question 1 is measured from that transcript. Also the agent I used to write these answers and to write the measurement scripts. |
-| **Cursor** | The second setup in Q2 §B3: the real `AGENTS.md` installed as a Cursor project rule (21,427 bytes, in `question-2/demo/aurora-shop/.cursor/rules/`), and the run tagged `KANE_CLI_USER_AGENT=cursor`. |
+| **Cursor** | The second setup in Q2 B3: the real `AGENTS.md` installed as a Cursor project rule (21,427 bytes, in `question-2/demo/aurora-shop/.cursor/rules/`), and the run tagged `KANE_CLI_USER_AGENT=cursor`. |
 | **Kane CLI** | The product under test. 0.10.0 during the build; 0.10.14 for the headline numbers. |
 | **Node.js 22.16.0 + headless Chrome (CDP)** | The screen recorder — `Page.startScreencast` → JPEG frames → mp4 — and the replay script that turns a captured event stream back into a video at its true pace. |
 | **ffmpeg / ffprobe** | Assembling the mp4s and reading back their durations. |
@@ -81,6 +80,7 @@ The brief says: *"Use any AI tools and coding agents you like. We expect you to.
 | Research scratch — scraped pages, half-written notes | Not evidence. Whatever ended up in an answer is in the answer, with its source attached. |
 | The raw 322 MB build transcript | It is the source of Question 1's numbers, but it is 322 MB and the environment it was recorded in holds a live credential, so it stays on my machine. The scripts that mine it are here, and they print aggregates only. |
 | The plain-English DOCX companions, and the scripts that built them | A convenience copy of each answer in ordinary words. The answers themselves are the `.md` files, and a DOCX of the same text adds no evidence — so they are not in here. I still have them and will send them on if you want them. |
+| The brief itself, as a PDF | It is the assignment you already have, and each answer maps back to it clause by clause — so a copy in the repo is one more file to skim. Say the word and I will add it back. |
 
 Nothing in this repository is over 100 MB — the largest file is 5.9 MB (question-2/evidence/recordings/cursor-aurora-run.mp4).
 
@@ -105,13 +105,13 @@ Both answers carry their own, and they are worth reading before either:
 
 - **[`question-1/README.md`](question-1/README.md) → "Honesty notes"** — the narrative evidence was gathered on 0.10.0 and the headline numbers re-measured on 0.10.14; the human run was piped, not interactive; a 17.75-credit balance drop is unattributed and is listed rather than explained away. And **one folder in the answer is deliberately empty** — `question-1/journeys/human/first-run/` — because that is the finding, not an oversight.
 - **[`question-2/README.md`](question-2/README.md) → "Honesty notes"** — the samples are drafts; I could not read Reddit in full, so the two replies need a human re-read against the live thread before they go out; the Verification Bench figures are first-party; the npm counts are a floor, not a census; the order id is from one run.
-- **The Q1 appendix §8.3** lists thirteen limitations of the measurement itself, and **Q2 §A5** ("What I have to be careful about") covers the claims I am least sure of.
+- **The Q1 appendix 8.3** lists thirteen limitations of the measurement itself, and **Q2 A5** ("What I have to be careful about") covers the claims I am least sure of.
 
 ---
 
 ## What I would ask for
 
-Not asked for — just stated, because a plan that cannot be executed is not a plan. It is in [`question-2/q2-action-plan.md`](question-2/q2-action-plan.md) §C6: a `--ref` on the `AGENTS.md` install path, a first-class `agents.md` target for `kane-cli install`, and the exit-code split. The first of those three is one line of code, and until it lands the campaign in Part C cannot be measured at all.
+Not asked for — just stated, because a plan that cannot be executed is not a plan. It is in [`question-2/q2-action-plan.md`](question-2/q2-action-plan.md) C6: a `--ref` on the `AGENTS.md` install path, a first-class `agents.md` target for `kane-cli install`, and the exit-code split. The first of those three is one line of code, and until it lands the campaign in Part C cannot be measured at all.
 
 ---
 
@@ -123,7 +123,6 @@ submission/
 ├── question-1/
 │   ├── README.md                    ← start here for Question 1
 │   ├── q1-activation-plan.md        ← THE DELIVERABLE
-│   ├── reference/                   ← the brief
 │   ├── evidence/                    ← recordings, raw NDJSON, the scripts
 │   ├── journeys/                    ← the working folder each journey ran in
 ├── question-2/
@@ -132,15 +131,14 @@ submission/
 │   ├── q2-plug-in.md                ← Part B
 │   ├── q2-action-plan.md            ← Part C
 │   ├── q2-samples.md                ← Part C: the four pieces of copy
-│   ├── reference/                   ← the brief
 │   ├── demo/aurora-shop/            ← the storefront I ran the CLI against
 │   ├── evidence/                    ← the raw event stream, the run's output, the recording
 ```
 
-`question-1/` holds **67 files, 14.9 MB** — the answer, its evidence and the journeys it ran in.
-`question-2/` holds **25 files, 7.2 MB** — the plan, the demo and the evidence.
+`question-1/` holds **66 files, 14.8 MB** — the answer, its evidence and the journeys it ran in.
+`question-2/` holds **24 files, 7.1 MB** — the plan, the demo and the evidence.
 
-**95 files, 22.2 MB in total**, and no file over 5.9 MB.
+**93 files, 21.9 MB in total**, and no file over 5.9 MB.
 
 ---
 

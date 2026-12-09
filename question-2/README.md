@@ -12,7 +12,6 @@
 | **Where it plugs in (Part B)** | [`q2-plug-in.md`](q2-plug-in.md) — the workflow diagram, the eight fit points, the two tools set up, and what is missing. |
 | **The action plan (Part C)** | [`q2-action-plan.md`](q2-action-plan.md) — the message, the 10 places, the **ambassador and creator programmes**, the path to a first run, the adoption definition, the 30-day timeline, and the seven metrics. |
 | **The samples (Part C)** | [`q2-samples.md`](q2-samples.md) — the blog post, the X thread, the Reddit post, and the two replies to real threads. **All held as drafts.** |
-| **The brief it answers** | [`reference/GTM Engineer Assignment.pdf`](reference/GTM%20Engineer%20Assignment.pdf) |
 | **The working piece** | [`demo/aurora-shop/`](demo/aurora-shop/) — the storefront I ran Kane CLI against, plus the Cursor rule and the committed test. |
 | **The recording** | [`evidence/recordings/cursor-aurora-run.mp4`](evidence/recordings/cursor-aurora-run.mp4) — 157 seconds, my own run. |
 
@@ -23,7 +22,7 @@
 | The brief asks for | Here |
 |---|---|
 | One page on the target audience, with evidence linked | [`q2-audience.md`](q2-audience.md) |
-| One page showing where Kane CLI plugs into the workflow, diagram welcome | [`q2-plug-in.md`](q2-plug-in.md) — §B1 is the diagram |
+| One page showing where Kane CLI plugs into the workflow, diagram welcome | [`q2-plug-in.md`](q2-plug-in.md) — B1 is the diagram |
 | The action plan, 3 pages at most, with the 30-day timeline and your targets | [`q2-action-plan.md`](q2-action-plan.md) |
 | The blog post, the X thread, the Reddit post and the two replies | [`q2-samples.md`](q2-samples.md) |
 | *Optional:* one working piece, such as a demo repo or a small script, with a short recording | [`demo/aurora-shop/`](demo/aurora-shop/) + [`evidence/recordings/cursor-aurora-run.mp4`](evidence/recordings/cursor-aurora-run.mp4) — 157 seconds, my own run |
@@ -45,7 +44,7 @@ This is the spine of everything. I wrote a small storefront, served it locally, 
 | Credits | CLI reported **25.83**; the balance actually dropped **29.33** (38.0022 → 8.6705) |
 | What it left behind | A committed Playwright test with live assertions (`/AUR-\d+/`, `/Total charged:\s*[^\s]+/`) |
 
-The second setup, for Claude Code, is the skill (`kane-cli install skill` → a 39,735-byte `SKILL.md`, 24 reference documents and two preflight scripts) whose ready check ran green across all ten sections before any command. Both are documented in [`q2-plug-in.md`](q2-plug-in.md) §B3.
+The second setup, for Claude Code, is the skill (`kane-cli install skill` → a 39,735-byte `SKILL.md`, 24 reference documents and two preflight scripts) whose ready check ran green across all ten sections before any command. Both are documented in [`q2-plug-in.md`](q2-plug-in.md) B3.
 
 ---
 
@@ -58,13 +57,11 @@ question-2/
 ├── q2-plug-in.md                      ← Part B
 ├── q2-action-plan.md                  ← Part C
 ├── q2-samples.md                      ← Part C: the four pieces of copy
-├── reference/
-│   └── GTM Engineer Assignment.pdf    ← the brief
 ├── demo/
 │   └── aurora-shop/
 │       ├── index.html                 ← the storefront (no network dependencies)
 │       ├── .cursor/rules/kane-cli.mdc ← the real AGENTS.md, 21,427 bytes
-│       └── .testmuai/tests/aurora-checkout_test.md ← the stub the tool committed (305 bytes — see Part B §B4)
+│       └── .testmuai/tests/aurora-checkout_test.md ← the stub the tool committed (305 bytes — see Part B4)
 ├── evidence/
 │   ├── runs/cursor-aurora.ndjson      ← the raw event stream, 30 events, unmodified
 │   ├── runs/cursor-aurora.stderr.txt
@@ -81,7 +78,7 @@ question-2/
 │   └── check-tables.mjs               ← validates every markdown table in the answer
 ```
 
-25 files, 7.2 MB in the plan, the demo and the evidence. Nothing else: no scratch notes, no build artefacts, no intermediate frames.
+24 files, 7.1 MB in the plan, the demo and the evidence. Nothing else: no scratch notes, no build artefacts, no intermediate frames.
 
 ---
 
@@ -89,8 +86,8 @@ question-2/
 
 1. **The committed `_test.md` is a 305-byte stub — and the tool's own log says it is 15,523 bytes.** The assertions live in `output-<stem>/playwright-python-code/test.py`, which is here as [`evidence/run-output/playwright-python-code/test.py`](evidence/run-output/playwright-python-code/test.py); the 305-byte stub the tool committed is at [`demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md`](demo/aurora-shop/.testmuai/tests/aurora-checkout_test.md). A reviewer who opens the committed file sees a sentence, not a test. This is the same class of defect Question 1 found independently on a different flow.
 2. **The install path carries no `--ref`.** The brief's own tracking command is `npx -y @testmuai/kane-setup --ref <code>`, but the `AGENTS.md` / `curl` install path has no code in it — so every install that arrives via Cursor, Copilot or Kiro is **unattributable**. The campaign in Part C is not measurable until that is fixed, and it is one line. It is the first item in "what I would need from you".
-3. **Installing the CLI does not install the skill.** `npm i -g @testmuai/kane-cli` gives you the binary; `kane-cli install skill` is a separate command. Weekly npm downloads for 1–7 December 2026: **4,726** for the CLI, **133** for the skill package, **57** for `kane-setup` — the only route that carries a `--ref`. So a developer who installs the product the documented way ends up with a working tool and an agent that has never heard of it, and the campaign would count them as a try. **Two of the three fixes in "what I would need from you" come out of this one finding.** (The 133 is a floor, not a count — `kane-cli install skill` never touches npm. See Part B §B2b.)
-4. **The competition is not empty, and it is not where I first looked.** Two YC-backed products already drive your app to find bugs — [Momentic](https://news.ycombinator.com/item?id=50339913) (YC W24, "$2.67 per bug") and [Ghostship](https://news.ycombinator.com/item?id=45215032) (YC S25) — and Anthropic ships browser control natively for Claude Code. So the claim *"Kane CLI gives your agent a browser"* is not available to me. Part A §A2b works out what is left, which is **the judge, not the browser**, and Part C §C1 is rewritten around it.
+3. **Installing the CLI does not install the skill.** `npm i -g @testmuai/kane-cli` gives you the binary; `kane-cli install skill` is a separate command. Weekly npm downloads for 1–7 December 2026: **4,726** for the CLI, **133** for the skill package, **57** for `kane-setup` — the only route that carries a `--ref`. So a developer who installs the product the documented way ends up with a working tool and an agent that has never heard of it, and the campaign would count them as a try. **Two of the three fixes in "what I would need from you" come out of this one finding.** (The 133 is a floor, not a count — `kane-cli install skill` never touches npm. See Part B2b.)
+4. **The competition is not empty, and it is not where I first looked.** Two YC-backed products already drive your app to find bugs — [Momentic](https://news.ycombinator.com/item?id=50339913) (YC W24, "$2.67 per bug") and [Ghostship](https://news.ycombinator.com/item?id=45215032) (YC S25) — and Anthropic ships browser control natively for Claude Code. So the claim *"Kane CLI gives your agent a browser"* is not available to me. Part A2b works out what is left, which is **the judge, not the browser**, and Part C1 is rewritten around it.
 
 ## And three things I found in the open issue tracker
 
@@ -100,7 +97,7 @@ I read it, and I would rather say these out loud than have the interviewer find 
 - **[#250](https://github.com/LambdaTest/kane-cli/issues/250)** — *"testmd: heading-only step is never executed, yet run reports passed (0 skipped)"*. Open.
 - **[#247](https://github.com/LambdaTest/kane-cli/issues/247)** — *"Evidence pack HAR has no request or response bodies, but keeps bearer tokens in headers"*. Open. **This one constrains the plan**: the "attach the evidence pack to your pull request" story should not ship until it is fixed, because the sharing story is the referral story.
 
-Two of the three are false passes, so the plan does not claim *"Kane CLI never gives a false pass."* TestMu's own bench says **0.8%**, not zero, and Part C §C1 makes the auditable claim instead — *"one verdict in 125 is wrong; here is the benchmark, here are the two open bugs, here is how to file one."*
+Two of the three are false passes, so the plan does not claim *"Kane CLI never gives a false pass."* TestMu's own bench says **0.8%**, not zero, and Part C1 makes the auditable claim instead — *"one verdict in 125 is wrong; here is the benchmark, here are the two open bugs, here is how to file one."*
 
 ---
 
