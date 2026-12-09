@@ -83,7 +83,7 @@ The brief says: *"Use any AI tools and coding agents you like. We expect you to.
 | The raw 322 MB build transcript | It is the source of Question 1's numbers, but it is 322 MB and the environment it was recorded in holds a live credential, so it stays on my machine. The scripts that mine it are here, and they print aggregates only. |
 | The plain-English DOCX companions' build intermediates | The finished `.docx` files are in each question's `working/` folder; their build scripts sit next to them. |
 
-Nothing in this repository is over 100 MB — the largest file is 5.9 MB.
+Nothing in this repository is over 100 MB — the largest file is 5.9 MB (question-2/evidence/recordings/cursor-aurora-run.mp4).
 
 ---
 
@@ -145,7 +145,7 @@ submission/
 `question-2/` holds **33 files, 7.4 MB** — the plan, the demo, the evidence and the working files it cites.
 `demo-deck/` holds **6 files, 0.3 MB**.
 
-**112 files, 22.7 MB in total**, and no file over 5.9 MB.
+**113 files, 22.7 MB in total**, and no file over 5.9 MB.
 
 ---
 
