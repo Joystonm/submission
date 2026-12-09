@@ -1,0 +1,2 @@
+Running on: Desktop · Chrome
+evidence: view locally with `kane-cli evidence serve C:\Users\User\.testmuai\kaneai\sessions\ae09e504-1245-4db0-9262-ab72c162c266\evidence\f5b41661-13e7-4cf9-96cf-f69d6c11af3e.evidence`

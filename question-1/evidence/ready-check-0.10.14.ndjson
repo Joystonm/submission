@@ -1,0 +1,63 @@
+## version
+0.10.14
+## whoami
+ Identity
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  ✓ Authenticated                                                             │
+│                                                                              │
+│  Profile       default                                                       │
+│  Environment   prod                                                          │
+│  Method        oauth                                                         │
+│  User          joystonjj7                                                    │
+│  Token         valid                                                         │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+exit=0
+## balance
+Available credits: 38.0022
+exit=0
+## settings
+{"profile":"default","env":"prod","auth":"oauth","project_id":"01KB2TEA3SAXGRD6E2J40AN24K","project_name":"KaneAI Generated","folder_id":"01KB2TEA49BHZQZEGX1J3CQME4","folder_name":"Untitled","model":"v16-alpha","mode":"testing","assertion_mode":"dom","network_ws":false,"network_sse":false,"bug_detection":"off","assertion_failure_mode":"stop","final_validation":false,"window_size":"1920x1080","chrome_profile":"","default_url":"http://localhost:5174","target":"desktop","device_name":null,"os_version":null,"app":null,"auto_grant_permissions":true,"auto_accept_alerts":true,"android_auto_grant_permissions":true,"ios_auto_accept_alerts":true,"device_stream":true,"real_device_tunnel":null,"android_private_device":null,"ios_private_device":null,"controller_base_url":"https://kaneai-api.lambdatest.com/v16-controller/v1","tms_base_url":"https://test-manager-api.lambdatest.com/api"}
+exit=0
+## link
+none
+## agent-config
+{
+  "version": 1,
+  "onboarding": {
+    "completed_at": "2026-11-14T10:10:56.365Z",
+    "asked": [
+      "watch",
+      "results",
+      "purpose"
+    ],
+    "first_run_explained": true
+  },
+  "preferences": {
+    "watch": "visible",
+    "purpose": "suite",
+    "narration": "milestones"
+  },
+  "strip": {
+    "claude-code": {
+      "enabled": true,
+      "offered_at": "2026-11-14T10:10:56.365Z",
+      "original_status_line": null
+    }
+  }
+}
+## env
+ci=
+ssh=no
+display=yes
+os=MINGW64_NT-10.0-26300
+arch=x86_64
+node=v22.16.0
+## chrome
+found=/c/Program Files/Google/Chrome/Application/chrome.exe
+override=
+## app
+port=5173
+## tests
+count=2

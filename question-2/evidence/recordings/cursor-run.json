@@ -1,0 +1,8 @@
+{
+  "name": "cursor-aurora-run",
+  "root": "F:/Testmu/question-2/evidence/recordings",
+  "logFile": "F:/Testmu/question-2/evidence/runs/cursor-aurora.ndjson",
+  "command": "KANE_CLI_USER_AGENT=cursor kane-cli run \"Go to http://127.0.0.1:8787/ and add the Alpine Lamp to the cart, then go to checkout, enter email sam@example.com and address 1 Harbour Road Bristol, place the order, and confirm the order id and the total charged\" --agent --name aurora-checkout --max-steps 12",
+  "durationMs": 165000,
+  "port": 8102
+}

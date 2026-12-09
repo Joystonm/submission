@@ -1,0 +1,11 @@
+{
+  "name": "agent-ready-check",
+  "root": "F:/Testmu/question-1/evidence/recordings",
+  "cwd": "F:/Testmu/question-1/journeys/agent/first-run",
+  "timeout": 120000,
+  "port": 8099,
+  "userAgent": "claude-code",
+  "command": [
+    "bash", "C:/Users/User/.claude/skills/kane-cli/scripts/preflight.sh"
+  ]
+}

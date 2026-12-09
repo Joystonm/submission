@@ -1,0 +1,9 @@
+{
+  "name": "agent-ready-check",
+  "root": "F:/Testmu/question-1/evidence/recordings",
+  "logFile": "F:/Testmu/question-1/evidence/ready-check.ndjson",
+  "port": 8099,
+  "durationMs": 12000,
+  "staggerMs": 140,
+  "command": "bash ~/.claude/skills/kane-cli/scripts/preflight.sh"
+}

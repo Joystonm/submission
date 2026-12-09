@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurora Shop — demo storefront</title>
+<style>
+  :root { --ink:#1f2933; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --ok:#047857; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#f8fafc; }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); background:#fff; display:flex; align-items:baseline; gap:14px; }
+  header h1 { font-size:19px; margin:0; letter-spacing:-.01em; }
+  header .tag { font-size:12px; color:var(--muted); }
+  main { max-width:880px; margin:0 auto; padding:24px 28px 64px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; }
+  h2 { font-size:15px; margin:0 0 4px; }
+  .price { font-weight:600; }
+  .stock { color:var(--muted); font-size:13px; }
+  .row { display:flex; align-items:center; gap:14px; }
+  .grow { flex:1; }
+  button { font:inherit; padding:7px 14px; border-radius:7px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button[disabled] { opacity:.45; cursor:not-allowed; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:7px; width:100%; }
+  .summary { position:sticky; top:0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .line { display:flex; justify-content:space-between; padding:6px 0; }
+  .total { border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-weight:700; }
+  .banner { background:#ecfdf5; border:1px solid #a7f3d0; color:var(--ok); padding:14px 16px; border-radius:9px; }
+  .banner h2 { color:var(--ok); }
+  .hidden { display:none !important; }
+  .empty { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aurora Shop</h1>
+  <span class="tag">a deliberately tiny storefront, for the Kane CLI demo</span>
+</header>
+
+<main>
+  <!-- ============ STEP 1: catalogue ============ -->
+  <section id="view-catalogue">
+    <div class="card row">
+      <div class="grow">
+        <h2>Alpine Lamp</h2>
+        <div class="price">£34.00</div>
+        <div class="stock">In stock — 7 left</div>
+      </div>
+      <button data-add="Alpine Lamp" data-price="34.00">Add to cart</button>
+    </div>
+    <div class="card row">
+      <div class="grow">
+        <h2>Harbour Mug</h2>
+        <div class="price">£12.50</div>
+        <div class="stock">In stock — 21 left</div>
+      </div>
+      <button data-add="Harbour Mug" data-price="12.50">Add to cart</button>
+    </div>
+    <div class="card row">
+      <div class="grow">
+        <h2>Summit Kettle</h2>
+        <div class="price">£48.95</div>
+        <div class="stock">Out of stock</div>
+      </div>
+      <button data-add="Summit Kettle" data-price="48.95" disabled>Add to cart</button>
+    </div>
+    <p><button class="ghost" id="to-cart">Go to cart</button></p>
+  </section>
+
+  <!-- ============ STEP 2: cart ============ -->
+  <section id="view-cart" class="hidden">
+    <h2>Your cart</h2>
+    <div id="cart-lines"></div>
+    <div class="summary">
+      <div class="line"><span>Items</span><span id="cart-count">0</span></div>
+      <div class="line"><span>Subtotal</span><span id="cart-subtotal">£0.00</span></div>
+      <div class="line"><span>Delivery</span><span id="cart-delivery">£0.00</span></div>
+      <div class="line total"><span>Total</span><span id="cart-total">£0.00</span></div>
+    </div>
+    <p><button id="to-checkout">Checkout</button> <button class="ghost" id="back-catalogue">Back</button></p>
+  </section>
+
+  <!-- ============ STEP 3: checkout ============ -->
+  <section id="view-checkout" class="hidden">
+    <h2>Checkout</h2>
+    <div class="card">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" />
+      <label for="address">Delivery address</label>
+      <input id="address" type="text" placeholder="1 Harbour Road, Bristol" />
+      <label for="postcode">Postcode</label>
+      <input id="postcode" type="text" placeholder="BS1 4RN" />
+      <p style="margin-top:16px">
+        <button id="place-order">Place order</button>
+        <button class="ghost" id="back-cart">Back</button>
+      </p>
+      <p id="order-error" class="empty hidden">Please enter an email and a delivery address.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4: confirmation ============ -->
+  <section id="view-done" class="hidden">
+    <div class="banner">
+      <h2>Order confirmed</h2>
+      <p>Order <span id="order-id">—</span>. A receipt is on its way to <span id="order-email">—</span>.</p>
+      <p id="order-total"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+  const cart = [];
+  const money = n => '£' + n.toFixed(2);
+  const $ = id => document.getElementById(id);
+
+  function show(id) {
+    ['catalogue','cart','checkout','done'].forEach(v => $('view-' + v).classList.add('hidden'));
+    $('view-' + id).classList.remove('hidden');
+  }
+
+  function renderCart() {
+    const box = $('cart-lines');
+    box.innerHTML = '';
+    if (!cart.length) {
+      box.innerHTML = '<p class="empty">Your cart is empty.</p>';
+    } else {
+      cart.forEach((l, i) => {
+        const d = document.createElement('div');
+        d.className = 'line';
+        d.innerHTML = '<span>' + l.name + '</span><span>' + money(l.price) +
+                      ' <button class="ghost" data-rm="' + i + '">Remove</button></span>';
+        box.appendChild(d);
+      });
+    }
+    const subtotal = cart.reduce((a, l) => a + l.price, 0);
+    const delivery = cart.length && subtotal < 50 ? 4.95 : 0;
+    $('cart-count').textContent = String(cart.length);
+    $('cart-subtotal').textContent = money(subtotal);
+    $('cart-delivery').textContent = cart.length ? money(delivery) : '£0.00';
+    $('cart-total').textContent = money(subtotal + (cart.length ? delivery : 0));
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+      cart.splice(Number(b.dataset.rm), 1); renderCart();
+    });
+  }
+
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    cart.push({ name: b.dataset.add, price: parseFloat(b.dataset.price) });
+    renderCart();
+  });
+
+  $('to-cart').onclick = () => { renderCart(); show('cart'); };
+  $('back-catalogue').onclick = () => show('catalogue');
+  $('to-checkout').onclick = () => show('checkout');
+  $('back-cart').onclick = () => { renderCart(); show('cart'); };
+
+  $('place-order').onclick = () => {
+    const email = $('email').value.trim();
+    const address = $('address').value.trim();
+    if (!email || !address) {
+      $('order-error').classList.remove('hidden');
+      return;
+    }
+    $('order-error').classList.add('hidden');
+    const subtotal = cart.reduce((a, l) => a + l.price, 0);
+    const delivery = cart.length && subtotal < 50 ? 4.95 : 0;
+    $('order-id').textContent = 'AUR-' + String(1000 + Math.floor(Math.random() * 8999));
+    $('order-email').textContent = email;
+    $('order-total').textContent = 'Total charged: ' + money(subtotal + delivery);
+    show('done');
+  };
+</script>
+</body>
+</html>

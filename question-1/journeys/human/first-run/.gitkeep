@@ -1,0 +1,7 @@
+# This directory is deliberately empty, and that is the finding.
+#
+# It is the folder the human journey ran in. Kane CLI wrote its
+# evidence pack to the account's session directory instead of here.
+# The .gitkeep exists only so Git keeps the directory -- it was not
+# written by Kane CLI. See question-1/README.md and
+# question-1/q1-activation-plan.md section 8.2b.

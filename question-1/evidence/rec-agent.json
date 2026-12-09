@@ -1,0 +1,8 @@
+{
+  "name": "agent-first-run",
+  "root": "F:/Testmu/question-1/evidence/recordings",
+  "logFile": "F:/Testmu/question-1/evidence/agent-run.ndjson",
+  "port": 8099,
+  "durationMs": 82000,
+  "command": "kane-cli run \"Go to https://books.toscrape.com/ and report the title and price of the first three books listed on the page.\" --max-steps 12 --agent --name first-verdict"
+}

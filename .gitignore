@@ -1,0 +1,23 @@
+# Nothing in this repository needs to be ignored -- it is the hand-over package,
+# and every file here is part of it. These are here so that a rebuild on a
+# machine that regenerates the intermediates does not accidentally commit them.
+
+# Build intermediates from the deck
+demo-deck/_renders/
+
+# Build intermediates from the Q2 recording (117 MB of JPEG frames)
+question-2/working/frames/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+*.swp

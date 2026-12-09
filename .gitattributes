@@ -1,0 +1,18 @@
+# Normalise text to LF in the repository, so the scripts and the raw event
+# streams run and diff cleanly on a Linux clone. The Windows working copy may
+# still check out CRLF for the markdown; that is fine to read.
+
+* text=auto eol=lf
+
+# Binaries: never touched by the line-ending filter.
+*.mp4      binary
+*.pptx     binary
+*.docx     binary
+*.evidence binary
+*.jpg      binary
+*.jpeg     binary
+*.png      binary
+
+# The evidence that must stay byte-exact.
+*.ndjson   -text
+*.har      -text
